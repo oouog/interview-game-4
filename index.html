@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>금칙! 면접왕</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- =========================
+       게임 설정 화면
+  ========================== -->
+
+  <div id="setupScreen" class="setup-screen">
+
+    <div class="setup-box">
+
+      <h1>🎤 금칙! 면접왕</h1>
+
+      <p class="setup-description">
+        게임에 참여할 팀과 인원을 설정해주세요.
+      </p>
+
+      <div class="team-count-box">
+
+        <label for="teamCount">
+          <b>팀 수</b>
+        </label>
+
+        <input
+          type="number"
+          id="teamCount"
+          min="1"
+          max="10"
+          value="5"
+          onchange="createPlayerInputs()"
+          oninput="createPlayerInputs()"
+        >
+
+        <span>팀</span>
+
+      </div>
+
+      <div id="teamInputs" class="team-inputs"></div>
+
+      <button
+        class="game-start-button"
+        onclick="startGame()"
+      >
+        게임 시작
+      </button>
+
+    </div>
+
+  </div>
+
+
+  <!-- =========================
+       게임 진행 화면
+  ========================== -->
+
+  <div id="gameScreen" class="game-screen hidden">
+
+    <header>
+
+      <h1>금칙! 면접왕</h1>
+
+      <div id="timer">05:00</div>
+
+    </header>
+
+
+    <div class="controls">
+
+      <button
+        class="start"
+        onclick="startTimer()"
+      >
+        5분 타이머 시작
+      </button>
+
+      <button
+        class="reset"
+        onclick="resetCurrent()"
+      >
+        현재 조 초기화
+      </button>
+
+      <button
+        class="save"
+        onclick="saveTeam()"
+      >
+        현재 조 점수 저장
+      </button>
+
+      <button
+        class="reset"
+        onclick="resetAll()"
+      >
+        전체 초기화
+      </button>
+
+      <button
+        class="setting"
+        onclick="goToSettings()"
+      >
+        ⚙ 게임 설정
+      </button>
+
+      <button
+        class="finish"
+        onclick="finishGame()"
+      >
+        🏆 활동 종료
+      </button>
+
+    </div>
+
+
+    <main>
+
+      <div class="rules">
+
+        <div class="rule green">
+          🟢 <b>금칙어</b> -10점
+        </div>
+
+        <div class="rule red">
+          🔴 <b>금칙행동</b> -5점
+        </div>
+
+        <div class="rule">
+          <b>시작 점수</b> 100점
+        </div>
+
+      </div>
+
+
+      <div class="teambar">
+
+        <label>
+          <b>현재 면접 조</b>
+        </label>
+
+        <select
+          id="teamSelect"
+          onchange="switchTeam()"
+        ></select>
+
+        <span id="teamDescription"></span>
+
+      </div>
+
+
+      <div
+        id="players"
+        class="players"
+      ></div>
+
+
+      <div class="teamtotal">
+
+        현재 팀 평균 점수 :
+        <span id="teamTotal">100</span>점
+
+      </div>
+
+
+      <div class="results">
+
+        <h2>🏆 실시간 팀 순위</h2>
+
+        <div id="ranking"></div>
+
+      </div>
+
+
+      <div class="log">
+
+        <h2>실시간 기록</h2>
+
+        <div id="message">
+          게임을 시작하세요.
+        </div>
+
+      </div>
+
+    </main>
+
+  </div>
+
+
+  <!-- =========================
+       최종 결과 화면
+  ========================== -->
+
+  <div
+    id="resultScreen"
+    class="result-screen hidden"
+  >
+
+    <div class="result-box">
+
+      <div class="result-title">
+        🏆
+      </div>
+
+      <h1>
+        면접왕 활동 결과
+      </h1>
+
+      <p class="result-subtitle">
+        모든 팀의 활동이 종료되었습니다.
+      </p>
+
+
+      <!-- 최종 우승 팀 -->
+
+      <div class="winner-box">
+
+        <div
+          id="winnerLabel"
+          class="winner-label"
+        >
+          🥇 최종 우승 팀
+        </div>
+
+        <div
+          id="winnerTeam"
+          class="winner-team"
+        >
+          1조
+        </div>
+
+        <div
+          id="winnerScore"
+          class="winner-score"
+        >
+          100점
+        </div>
+
+        <div
+          id="winnerMessage"
+          class="winner-message"
+        >
+          축하합니다! 🎉
+        </div>
+
+      </div>
+
+
+      <!-- 최종 순위 -->
+
+      <div class="final-ranking">
+
+        <h2>
+          최종 팀 순위
+        </h2>
+
+        <div id="finalRanking"></div>
+
+      </div>
+
+
+      <!-- 결과 화면 버튼 -->
+
+      <div class="result-buttons">
+
+        <button
+          class="restart"
+          onclick="restartSameGame()"
+        >
+          🔄 같은 구성으로 다시 시작
+        </button>
+
+        <button
+          class="new-game"
+          onclick="goToSettingsFromResult()"
+        >
+          ⚙ 새로운 게임 설정
+        </button>
+
+      </div>
+
+    </div>
+
+  </div>
+
+
+  <script src="script.js"></script>
+
+</body>
+</html>
